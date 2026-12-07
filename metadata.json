@@ -1,0 +1,6 @@
+{
+  "name": "ML Math Atlas — Days 1–6 Interactive Notes",
+  "description": "Interactive Mathematics for Machine Learning notes covering Days 1 to 6 with 2D/3D visualizations, click-to-trace dependency connectors, worked 4x5 matrix derivations, and Python implementations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

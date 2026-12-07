@@ -1,0 +1,100 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@layer base {
+  :root {
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  code, pre, .font-mono, .tabular-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.trace-token {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  padding: 0.0625rem 0.3125rem;
+  margin: 0 0.0625rem;
+  border-radius: 0.25rem;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background-color: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9em;
+  line-height: 1.45;
+  color: #0f172a;
+  cursor: pointer;
+  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 2;
+}
+
+.trace-token:hover {
+  border-color: #0284c7;
+  background-color: #f0f9ff;
+}
+
+.trace-token:focus-visible {
+  outline: 2px solid #0284c7;
+  outline-offset: 2px;
+}
+
+.trace-token[data-trace-active="true"] {
+  border-color: var(--trace-color, #0284c7);
+  background-color: #e0f2fe;
+  color: #0f172a;
+  box-shadow: 0 0 0 1px var(--trace-color, #0284c7);
+}
+
+.trace-token[data-trace-related="true"] {
+  border-color: var(--trace-color, #0284c7);
+  background-color: #f0f9ff;
+  color: #0f172a;
+}
+
+.trace-overlay-svg {
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .trace-token {
+    transition: none;
+  }
+}
+
+/* Hide Google Translate injected top banner iframe so sticky header remains unobstructed */
+.goog-te-banner-frame,
+.goog-te-banner-frame.skiptranslate,
+iframe.skiptranslate,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+}
+html, body {
+  top: 0px !important;
+  position: static !important;
+}
