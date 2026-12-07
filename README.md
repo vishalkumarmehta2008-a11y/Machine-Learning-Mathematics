@@ -26,3 +26,17 @@ npx --yes tsx --test src/data/syllabusVerify.test.ts src/utils/mathEngine.test.t
 npm run lint
 npm run build
 ```
+
+## Running with Docker
+
+```bash
+# Build and run with Docker CLI
+docker build -t ml-math-atlas .
+docker run -d -p 3000:3000 --name ml-math-atlas ml-math-atlas
+
+# Or run with Docker Compose
+docker compose up --build -d
+```
+
+Then open `http://localhost:3000` in your browser.
+

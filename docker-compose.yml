@@ -1,0 +1,9 @@
+services:
+  ml-math-atlas:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ml-math-atlas
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
